@@ -1473,3 +1473,27 @@ button { font-family: inherit; cursor: pointer; }
 }
 .locked-cta:hover { background: var(--accent-hover); }
 .locked-cta:active { transform: scale(0.98); }
+
+/* ============================================
+   ORDERBUMP PAGE (/c/[slug])
+   ============================================ */
+.ob-main {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.ob-back {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.ob-back:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}

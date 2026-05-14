@@ -1,7 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, useTransition } from 'react';
-import { signOut } from './login/actions';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 type LessonType = 'links' | 'pdf' | 'video';
 
@@ -52,16 +51,6 @@ const LESSONS: Lesson[] = [
     pdfUrl: '/GeraEW_Guia_Monetizacion_ES.pdf',
   },
   {
-    id: '5',
-    number: '05',
-    metaLabel: 'Aula · +18',
-    titleHtml: '+18 <em>IA sin censura</em>',
-    desc: 'Acceso al bot de Telegram con contenido +18 sin censura. Únete al canal exclusivo para crear sin límites.',
-    duration: '+18',
-    type: 'video',
-    player: '69f3a8959d331150eaf5a799',
-  },
-  {
     id: '3',
     number: '03',
     metaLabel: 'Aula · Guía',
@@ -87,9 +76,8 @@ const LESSONS: Lesson[] = [
   },
 ];
 
-function isLessonLocked(lesson: Lesson, purchasedProductIds: string[]): boolean {
-  if (!lesson.requiredProductIds || lesson.requiredProductIds.length === 0) return false;
-  return !lesson.requiredProductIds.some((id) => purchasedProductIds.includes(id));
+function isLessonGated(lesson: Lesson): boolean {
+  return !!lesson.requiredProductIds && lesson.requiredProductIds.length > 0;
 }
 
 const PROMPT_1 = `{ "subject": { "identity_reference": "uploaded face and body reference", "identity_accuracy": "100% same facial structure, hair, skin tone, body shape, outfit, accessories; do not alter identity", "pose_variations": [ { "name": "front-facing medium shot", "description": "upper to mid-body, facing camera directly, elegant and confident posture" }, { "name": "front-facing extreme close-up", "description": "focus on face and eyes, capturing expression and makeup details" }, { "name": "low-angle full-body shot", "description": "camera slightly below, looking upward, powerful stance emphasizing outfit and height" }, { "name": "high-angle shot", "description": "slightly above, looking down, soft editorial perspective" }, { "name": "side profile portrait", "description": "exact profile of face and hair, elegant posture, studio lighting highlights contours" }, { "name": "34 profile (three-quarter turn)", "description": "torso and face turned three-quarters, emphasizing silhouette and outfit details" }, { "name": "over-the-shoulder view", "description": "subject looks slightly away from camera, shoulder closest to camera in foreground" }, { "name": "Dutch tilt", "description": "slightly rotated camera angle for dynamic editorial feel, maintaining consistent pose" }, { "name": "mid-walk candid", "description": "natural motion captured, subtle step forward, relaxed arms, editorial energy" } ] }, "wardrobe": { "description": "maintain exact outfit, fabric, and accessories as in identity reference", "consistency": "all panels must match perfectly" }, "environment": { "setting": "studio environment", "background": "clean, minimal, neutral or light-grey cyclorama", "lighting": "soft professional studio lighting, subtle fill, flattering highlights" }, "camera": { "shot_type": "varies per panel as specified", "angle": "specified per panel (low, high, front, profile, Dutch tilt, mid-motion)", "depth_of_field": "shallow, subject in sharp focus, blurred background" }, "composition": { "grid": "3x3 contact sheet", "spacing": "consistent, balanced layout", "framing": "each panel fully showcases pose and outfit while keeping identity clear" }, "aesthetic": { "style": "editorial fashion photography", "mood": "cinematic, professional, high-end", "color_palette": "maintain wardrobe and skin tones as reference, neutral background" }, "render_quality": { "realism": "ultra-photorealistic", "resolution": "high (8K recommended)", "detail_focus": "fabric texture, skin, hair, accessories, lighting consistency across panels" }, "negative_prompts": [ "identity change", "distorted anatomy", "extra limbs", "blurred face", "motion artifacts", "low resolution", "inconsistent outfit or hair", "harsh shadows", "plastic skin", "busy background" ] }`;
@@ -276,38 +264,6 @@ function Description({ id }: { id: string }) {
           <p>Lee el PDF completo arriba o descárgalo para consultar cuando quieras.</p>
         </>
       );
-    case '5':
-      return (
-        <>
-          <p>
-            Accede al bot de <strong>Telegram</strong> con contenido <em>+18 sin censura</em>. Crea sin límites, sin filtros, sin
-            restricciones.
-          </p>
-          <p>Haz click en el enlace de abajo para entrar al bot exclusivo:</p>
-          <div className="prompt-block">
-            <div className="prompt-head">
-              <span className="prompt-label">Bot Telegram</span>
-              <span className="prompt-sub">Acceso directo · +18</span>
-              <a
-                className="prompt-copy"
-                href="https://t.me/ggnichohot_bot"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
-              >
-                Abrir ↗
-              </a>
-            </div>
-            <pre className="prompt-body" style={{ maxHeight: 'none' }}>
-              https://t.me/ggnichohot_bot
-            </pre>
-            <div className="prompt-foot">
-              <span>Telegram · @ggnichohot_bot</span>
-              <span>+18 · Sin censura</span>
-            </div>
-          </div>
-        </>
-      );
     case '6':
       return (
         <>
@@ -391,20 +347,15 @@ function Description({ id }: { id: string }) {
   }
 }
 
-export default function LessonsView({
-  userEmail,
-  purchasedProductIds,
-}: {
-  userEmail: string;
-  purchasedProductIds: string[];
-}) {
+export default function LessonsView() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [completed, setCompleted] = useState<string[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [signingOut, startSignOut] = useTransition();
   const total = LESSONS.length;
   const current = LESSONS[currentIdx];
-  const isLocked = isLessonLocked(current, purchasedProductIds);
+  // Aulas com requiredProductIds aparecem como upsell na área principal —
+  // o conteúdo de verdade é entregue numa URL secreta separada (/c/<slug>).
+  const isLocked = !!current.requiredProductIds && current.requiredProductIds.length > 0;
 
   useEffect(() => {
     try {
@@ -445,11 +396,13 @@ export default function LessonsView({
       return (
         <div className="locked-stage">
           <div className="locked-ico">🔒</div>
-          <div className="locked-title">Aula <em>bloqueada</em></div>
-          <div className="locked-sub">Disponible solo con el <strong>orderbump</strong></div>
+          <div className="locked-title">Aula <em>premium</em></div>
+          <div className="locked-sub">Solo con el <strong>orderbump</strong> correspondiente</div>
           <p className="locked-body">
-            Esta aula es parte del paquete premium. Adquiere el orderbump correspondiente
-            para desbloquear el contenido completo.
+            Si <strong>todavía no la adquiriste</strong>, hazlo abajo y desbloquéala al instante.
+            <br />
+            Si <strong>ya compraste el orderbump</strong>, revisa tu email: te enviamos un
+            enlace exclusivo y directo a esta aula.
           </p>
           <a
             href={checkoutUrl}
@@ -457,7 +410,7 @@ export default function LessonsView({
             rel="noopener noreferrer"
             className="locked-cta"
           >
-            Desbloquear ahora →
+            Adquirir ahora →
           </a>
         </div>
       );
@@ -509,15 +462,7 @@ export default function LessonsView({
         </div>
 
         <div className="topbar-right">
-          <span className="user-email" title={userEmail}>{userEmail}</span>
-          <button
-            type="button"
-            className="logout-btn"
-            onClick={() => startSignOut(() => signOut())}
-            disabled={signingOut}
-          >
-            {signingOut ? '…' : 'Salir'}
-          </button>
+          <span className="date-stamp">Vol. I · MMXXVI</span>
           <button
             type="button"
             className="menu-toggle"
@@ -544,7 +489,7 @@ export default function LessonsView({
             </div>
 
             {LESSONS.map((l, i) => {
-              const locked = isLessonLocked(l, purchasedProductIds);
+              const locked = isLessonGated(l);
               const classes = [
                 'lesson',
                 i === currentIdx ? 'active' : '',
@@ -686,10 +631,17 @@ export default function LessonsView({
             </div>
             <div className="panel-body" key={`desc-${current.id}`}>
               {isLocked ? (
-                <p>
-                  El contenido y los recursos de esta aula se desbloquean cuando adquieres el{' '}
-                  <em>orderbump</em>.
-                </p>
+                <>
+                  <p>
+                    Esta aula se entrega por separado. <strong>Si ya la compraste</strong>,
+                    el acceso directo está en tu email de confirmación — un enlace exclusivo
+                    que solo abre esta aula.
+                  </p>
+                  <p>
+                    Si todavía no la tienes, puedes <em>adquirirla ahora mismo</em> haciendo
+                    clic en el botón de arriba.
+                  </p>
+                </>
               ) : (
                 <Description id={current.id} />
               )}
