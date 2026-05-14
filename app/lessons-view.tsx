@@ -17,6 +17,8 @@ type Lesson = {
   pdfUrl?: string;
   /** Cartpanda product IDs that unlock this lesson. If undefined, lesson is free. */
   requiredProductIds?: string[];
+  /** Cartpanda checkout URL shown in the "Desbloquear ahora" button when locked. */
+  unlockUrl?: string;
 };
 
 const LESSONS: Lesson[] = [
@@ -69,6 +71,7 @@ const LESSONS: Lesson[] = [
     type: 'video',
     player: '69ee9662e1dcfbd062a7b144',
     requiredProductIds: ['29554843'],
+    unlockUrl: 'https://gustagoat.mycartpanda.com/checkout/210055093:1',
   },
   {
     id: '6',
@@ -80,6 +83,7 @@ const LESSONS: Lesson[] = [
     type: 'video',
     player: '6a0516acd350624835c395f1',
     requiredProductIds: ['29554987'],
+    unlockUrl: 'https://gustagoat.mycartpanda.com/checkout/210055163:1',
   },
 ];
 
@@ -437,17 +441,18 @@ export default function LessonsView({
 
   const player = useMemo(() => {
     if (isLocked) {
+      const checkoutUrl = current.unlockUrl ?? 'https://gustagoat.mycartpanda.com';
       return (
         <div className="locked-stage">
           <div className="locked-ico">🔒</div>
           <div className="locked-title">Aula <em>bloqueada</em></div>
           <div className="locked-sub">Disponible solo con el <strong>orderbump</strong></div>
           <p className="locked-body">
-            Esta aula es parte del paquete premium. Adquiere el orderbump para desbloquearla
-            junto con todas las aulas avanzadas.
+            Esta aula es parte del paquete premium. Adquiere el orderbump correspondiente
+            para desbloquear el contenido completo.
           </p>
           <a
-            href="https://gustagoat.mycartpanda.com"
+            href={checkoutUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="locked-cta"
