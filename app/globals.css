@@ -1240,53 +1240,178 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ============================================
-   RESPONSIVE
+   RESPONSIVE — Full device coverage
    ============================================ */
-@media (max-width: 1180px) {
-  .layout { grid-template-columns: 300px 1fr; }
-  .main { padding: var(--space-xl) var(--space-xl) 100px; }
+
+/* Ultra-wide / large desktop — keep content readable */
+@media (min-width: 1600px) {
+  .main { padding: var(--space-2xl) 96px 140px; max-width: 1240px; }
 }
 
+/* Laptop / small desktop */
+@media (max-width: 1280px) {
+  .main { padding: var(--space-xl) 56px 100px; }
+  .lesson-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.5rem); }
+}
+
+/* Small laptop / large tablet landscape */
+@media (max-width: 1180px) {
+  .layout { grid-template-columns: 300px 1fr; }
+  .main { padding: var(--space-xl) 44px 100px; }
+  .sidebar { padding: var(--space-xl) 22px var(--space-2xl); }
+  .topbar { padding: 12px 24px; }
+}
+
+/* Tablet portrait / mobile breakpoint — sidebar becomes drawer */
 @media (max-width: 960px) {
   .menu-toggle { display: flex; }
   .topbar-center { display: none; }
-  .topbar { grid-template-columns: 1fr auto; padding: 12px 20px; }
-  .layout { grid-template-columns: 1fr; }
+  .topbar {
+    grid-template-columns: 1fr auto;
+    padding: 12px 20px;
+    min-height: 60px;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    min-height: calc(100vh - 60px);
+  }
   .sidebar {
     position: fixed;
     left: 0;
-    top: 64px;
+    top: 60px;
     width: 340px;
-    max-width: 90vw;
-    height: calc(100vh - 64px);
+    max-width: 88vw;
+    height: calc(100dvh - 60px);
     z-index: 45;
     transform: translateX(-100%);
     transition: transform 0.4s var(--ease-spring);
     background: var(--bg);
     border-right: 1px solid var(--line);
+    padding: var(--space-lg) 20px var(--space-2xl);
   }
   .sidebar.open { transform: translateX(0); }
-  .main { padding: var(--space-xl) var(--space-lg) 80px; }
+  .main { padding: var(--space-xl) var(--space-lg) 80px; max-width: 100%; }
   .link-grid { grid-template-columns: 1fr; }
-  .link-card { padding: 28px 24px; }
-  .description-panel { grid-template-columns: 1fr; gap: var(--space-md); }
+  .link-card { padding: 24px 22px; gap: 20px; }
+  .description-panel { grid-template-columns: 1fr; gap: var(--space-md); padding-top: var(--space-lg); }
+  .lesson-hero { margin-bottom: var(--space-lg); }
+  .section { margin-top: var(--space-xl); }
 }
 
-@media (max-width: 600px) {
+/* Small tablet / large phone landscape */
+@media (max-width: 720px) {
   .main { padding: var(--space-lg) var(--space-md) 60px; }
-  .editorial-meta { gap: 10px; }
+  .editorial-meta { gap: 10px 12px; margin-bottom: var(--space-md); padding-bottom: var(--space-md); }
   .editorial-meta .divider { display: none; }
   .lesson-actions { flex-direction: column; }
-  .action-btn { width: 100%; }
-  .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .action-btn { width: 100%; padding: 14px 18px; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: var(--space-md); }
   .section-head-left { gap: 18px; }
+  .section-head .num { font-size: 3.5rem; }
+  .section-head .sub { max-width: 100%; }
   .video-frame { padding: 10px; }
   .video-frame .corner { width: 16px; height: 16px; }
-  .colophon { font-size: 10px; }
+  .colophon { font-size: 10px; gap: 10px; flex-direction: column; align-items: flex-start; }
   .description-panel .panel-side .num { font-size: 3.5rem; }
   .description-panel .panel-side h3 { font-size: 1.5rem; }
-  .description-panel .panel-body p { font-size: 15px; }
-  .lesson-hero p { font-size: 16px; }
+  .description-panel .panel-body p { font-size: 15px; line-height: 1.55; }
+  .lesson-hero p { font-size: 16px; line-height: 1.5; }
+  .lesson-hero h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .coupons { grid-template-columns: 1fr; gap: var(--space-sm); }
+  .ticket { padding: 22px 24px; }
+  .ticket::before, .ticket::after { display: none; }
+  .prompt-head { padding: 12px 14px; flex-wrap: wrap; }
+  .prompt-head .prompt-sub { order: 3; flex-basis: 100%; }
+  .prompt-body { padding: 14px 16px; font-size: 12px; }
+  .prompt-foot { padding: 10px 14px; flex-wrap: wrap; gap: 6px; }
+}
+
+/* Standard phones */
+@media (max-width: 480px) {
+  .topbar { padding: 10px 16px; min-height: 56px; }
+  .brand-name { font-size: 1.15rem; }
+  .brand-mark { width: 32px; height: 32px; font-size: 1rem; }
+  .date-stamp { display: none; }
+  .sidebar { top: 56px; height: calc(100dvh - 56px); padding: var(--space-md) 16px var(--space-xl); }
+  .layout { min-height: calc(100vh - 56px); }
+  .main { padding: var(--space-md) 16px 56px; }
+  .lesson-hero h1 { font-size: clamp(1.85rem, 8vw, 2.6rem); margin-bottom: var(--space-md); }
+  .lesson-hero p { font-size: 15px; }
+  .section-head h2 { font-size: 1.65rem; }
+  .section-head .num { font-size: 3rem; }
+  .description-panel .panel-side .num { font-size: 3rem; }
+  .description-panel .panel-side h3 { font-size: 1.35rem; }
+  .video-frame { padding: 8px; border-radius: var(--radius-md); }
+  .video-frame .corner { width: 14px; height: 14px; border-width: 1.5px; }
+  .lesson { grid-template-columns: 36px 1fr; gap: 12px; padding: 12px 10px; }
+  .lesson-num { font-size: 1.75rem; }
+  .lesson-title { font-size: 1.05rem; }
+  .links-stage { padding: var(--space-md) var(--space-sm); min-height: auto; }
+  .links-stage-head .ico { font-size: 2.75rem; }
+  .links-stage-head .t { font-size: 1.4rem; }
+  .links-stage-card { padding: 16px 18px; gap: 14px; }
+  .links-stage-card .info .name { font-size: 1.15rem; }
+  .links-stage-card .arrow { font-size: 1.6rem; }
+  .prompt-block { border-radius: var(--radius-md); }
+  .ticket-plan { font-size: 1.5rem; }
+}
+
+/* Mini phones / ultra-compact */
+@media (max-width: 360px) {
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .brand-name { font-size: 1rem; }
+  .progress-display { display: none; }
+  .main { padding: var(--space-sm) 12px 48px; }
+  .lesson-hero h1 { font-size: 1.65rem; line-height: 1.1; }
+  .lesson-hero p { font-size: 14px; }
+  .section { margin-top: var(--space-lg); }
+  .description-panel .panel-side .num { font-size: 2.5rem; }
+  .description-panel .panel-side h3 { font-size: 1.2rem; }
+  .ticket { padding: 18px 20px; }
+  .ticket-plan { font-size: 1.35rem; }
+  .ticket-discount { font-size: 0.9rem; }
+  .lesson-num { font-size: 1.55rem; }
+  .lesson-title { font-size: 0.98rem; }
+  .action-btn { padding: 13px 16px; font-size: 10px; letter-spacing: 0.15em; }
+  .prompt-head .prompt-label { font-size: 10px; }
+  .prompt-body { font-size: 11.5px; padding: 12px 14px; }
+}
+
+/* Landscape orientation on short screens — collapse vertical spacing */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topbar { min-height: 48px; padding: 8px 16px; }
+  .sidebar { top: 48px; height: calc(100dvh - 48px); }
+  .layout { min-height: calc(100vh - 48px); }
+  .main { padding: var(--space-md) var(--space-lg) var(--space-lg); }
+  .lesson-hero { margin-bottom: var(--space-md); }
+  .lesson-hero h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin-bottom: var(--space-sm); }
+  .video-section { margin-bottom: var(--space-md); }
+  .section { margin-top: var(--space-lg); }
+  .colophon { margin-top: var(--space-lg); }
+}
+
+/* Touch devices — kill hover transforms that feel sticky */
+@media (hover: none) and (pointer: coarse) {
+  .lesson:hover { transform: none; }
+  .quick-link:hover { transform: none; }
+  .ticket:hover { transform: none; box-shadow: none; }
+  .link-card:hover { transform: none; }
+  .link-card:hover::after { transform: translateX(-101%); }
+  .links-stage-card:hover { transform: none; }
+  .links-stage-card:hover::after { transform: translateX(-101%); }
+  .action-btn:hover:not(:disabled) { transform: none; }
+  .auth-submit:hover:not(:disabled) { transform: none; }
+  /* Active feedback feels better on touch */
+  .lesson:active { background: rgba(244, 241, 234, 0.06); }
+  .action-btn:active:not(:disabled) { transform: scale(0.97); }
+  .ticket:active { transform: scale(0.99); }
+  .link-card:active { transform: scale(0.99); }
+}
+
+/* High DPI — sharpen borders */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .video-frame .corner { border-width: 1.5px; }
+  body::before { opacity: 0.025; }
 }
 
 /* ============================================
