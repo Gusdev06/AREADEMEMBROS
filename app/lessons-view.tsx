@@ -16,8 +16,6 @@ type Lesson = {
   pdfUrl?: string;
   /** Cartpanda product IDs that unlock this lesson. If undefined, lesson is free. */
   requiredProductIds?: string[];
-  /** Cartpanda checkout URL shown in the "Desbloquear ahora" button when locked. */
-  unlockUrl?: string;
 };
 
 const LESSONS: Lesson[] = [
@@ -60,7 +58,6 @@ const LESSONS: Lesson[] = [
     type: 'video',
     player: '69ee9662e1dcfbd062a7b144',
     requiredProductIds: ['29554843'],
-    unlockUrl: 'https://gustagoat.mycartpanda.com/checkout/210055093:1',
   },
   {
     id: '6',
@@ -72,7 +69,6 @@ const LESSONS: Lesson[] = [
     type: 'video',
     player: '6a0516acd350624835c395f1',
     requiredProductIds: ['29554987'],
-    unlockUrl: 'https://gustagoat.mycartpanda.com/checkout/210055163:1',
   },
 ];
 
@@ -392,26 +388,15 @@ export default function LessonsView() {
 
   const player = useMemo(() => {
     if (isLocked) {
-      const checkoutUrl = current.unlockUrl ?? 'https://gustagoat.mycartpanda.com';
       return (
         <div className="locked-stage">
           <div className="locked-ico">🔒</div>
           <div className="locked-title">Aula <em>premium</em></div>
-          <div className="locked-sub">Solo con el <strong>orderbump</strong> correspondiente</div>
+          <div className="locked-sub">No tienes acceso a esta aula</div>
           <p className="locked-body">
-            Si <strong>todavía no la adquiriste</strong>, hazlo abajo y desbloquéala al instante.
-            <br />
             Si <strong>ya compraste el orderbump</strong>, revisa tu email: te enviamos un
             enlace exclusivo y directo a esta aula.
           </p>
-          <a
-            href={checkoutUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="locked-cta"
-          >
-            Adquirir ahora →
-          </a>
         </div>
       );
     }
@@ -633,13 +618,12 @@ export default function LessonsView() {
               {isLocked ? (
                 <>
                   <p>
-                    Esta aula se entrega por separado. <strong>Si ya la compraste</strong>,
-                    el acceso directo está en tu email de confirmación — un enlace exclusivo
-                    que solo abre esta aula.
+                    Esta aula se entrega por separado. <strong>No tienes acceso</strong> a
+                    este contenido.
                   </p>
                   <p>
-                    Si todavía no la tienes, puedes <em>adquirirla ahora mismo</em> haciendo
-                    clic en el botón de arriba.
+                    Si <strong>ya la compraste</strong>, el acceso directo está en tu email
+                    de confirmación — un enlace exclusivo que solo abre esta aula.
                   </p>
                 </>
               ) : (
